@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask questions about the college FAQ.">
+    <title>College FAQ Helper</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main>
+        <h1>College FAQ Helper</h1>
+
+        <p>Ask about the library, exams, attendance, bus pass, hostel or certificates.</p>
+
+        <form method="POST" action="{{ url_for('home') }}">
+            <label for="question">Your question</label>
+
+            <input
+                id="question"
+                name="question"
+                type="text"
+                value="{{ question }}"
+                placeholder="Enter your question..."
+                maxlength="200"
+                autocomplete="off"
+                autofocus
+                required
+            >
+
+            <button type="submit">Ask</button>
+        </form>
+
+        {% if result %}
+        <section class="reply {{ result.mode }}" aria-live="polite">
+            <p>{{ result.answer }}</p>
+
+            {% if result.source %}
+            <p class="source">
+                Source: FAQ section "{{ result.source }}"
+            </p>
+            {% endif %}
+
+            {% if result.mode == "ai" %}
+            <p class="note">
+                Written by AI from the FAQ. Check important details.
+            </p>
+            {% elif result.mode == "faq" %}
+            <p class="note">
+                This is the FAQ text itself. AI was not used.
+            </p>
+            {% else %}
+            <p class="note">
+                Try asking about the library, exams, attendance, bus pass, hostel or certificates.
+            </p>
+            {% endif %}
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
